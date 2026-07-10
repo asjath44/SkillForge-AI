@@ -1,0 +1,4 @@
+Model,Accuracy
+Logistic Regression,0.7732254697286013
+Linear Regression,0.7713987473903967
+Ridge Regression,0.7713987473903967
