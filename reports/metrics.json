@@ -1,0 +1,355 @@
+{
+  "dataset": "IBM HR Analytics Employee Attrition & Performance (FICTIONAL, IBM data scientists; ODbL/DbCL)",
+  "rows": 1470,
+  "prevalence": 0.16122448979591836,
+  "features_used": [
+    "BusinessTravel",
+    "DailyRate",
+    "Department",
+    "DistanceFromHome",
+    "Education",
+    "EducationField",
+    "EnvironmentSatisfaction",
+    "HourlyRate",
+    "JobInvolvement",
+    "JobLevel",
+    "JobRole",
+    "JobSatisfaction",
+    "MonthlyIncome",
+    "MonthlyRate",
+    "NumCompaniesWorked",
+    "OverTime",
+    "PercentSalaryHike",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsInCurrentRole",
+    "YearsSinceLastPromotion",
+    "YearsWithCurrManager"
+  ],
+  "excluded_audit_only": [
+    "Gender",
+    "Age",
+    "MaritalStatus"
+  ],
+  "split": {
+    "train": 882,
+    "val": 294,
+    "test": 294
+  },
+  "validation_pr_auc_by_model": {
+    "dummy_prior": {
+      "val_pr_auc": 0.16326530612244897
+    },
+    "logistic_regression": {
+      "val_pr_auc": 0.5677505778770202
+    },
+    "random_forest": {
+      "val_pr_auc": 0.4846288909969203
+    },
+    "hist_gradient_boosting": {
+      "val_pr_auc": 0.4560478760365283
+    }
+  },
+  "selected_model": "logistic_regression",
+  "calibration": "sigmoid (Platt), 5-fold CV on train",
+  "threshold": 0.195,
+  "threshold_rule": "minimise 10*FN + 1*FP on validation, flag at most 30% (HR review capacity)",
+  "threshold_sensitivity_fn_cost": {
+    "5": 0.195,
+    "10": 0.195,
+    "20": 0.195
+  },
+  "validation_metrics": {
+    "n": 294,
+    "positives": 48,
+    "prevalence": 0.16326530612244897,
+    "pr_auc": 0.574879819696268,
+    "roc_auc": 0.8195291327913279,
+    "precision": 0.43209876543209874,
+    "recall": 0.7291666666666666,
+    "f1": 0.5426356589147286,
+    "balanced_accuracy": 0.7710873983739837,
+    "brier": 0.10240874987469761,
+    "ece": 0.03273846345030089,
+    "confusion": {
+      "tp": 35,
+      "fp": 46,
+      "fn": 13,
+      "tn": 200
+    }
+  },
+  "test_metrics": {
+    "n": 294,
+    "positives": 47,
+    "prevalence": 0.1598639455782313,
+    "pr_auc": 0.6051892163995761,
+    "roc_auc": 0.7925747265052976,
+    "precision": 0.3723404255319149,
+    "recall": 0.7446808510638298,
+    "f1": 0.49645390070921985,
+    "balanced_accuracy": 0.7529072271513481,
+    "brier": 0.09938698236140178,
+    "ece": 0.06034268613306478,
+    "confusion": {
+      "tp": 35,
+      "fp": 59,
+      "fn": 12,
+      "tn": 188
+    }
+  },
+  "bootstrap_pr_auc_vs_logistic": {
+    "mean_diff": 0.002106329582132332,
+    "ci95": [
+      -0.0028986699463395744,
+      0.007691452382511787
+    ]
+  },
+  "permutation_importance_val": [
+    {
+      "feature": "OverTime",
+      "pr_auc_drop": 0.2251376656194961
+    },
+    {
+      "feature": "TotalWorkingYears",
+      "pr_auc_drop": 0.10806624475984361
+    },
+    {
+      "feature": "MonthlyIncome",
+      "pr_auc_drop": 0.055750191302892584
+    },
+    {
+      "feature": "JobSatisfaction",
+      "pr_auc_drop": 0.048070111340196384
+    },
+    {
+      "feature": "JobRole",
+      "pr_auc_drop": 0.04549688530199659
+    },
+    {
+      "feature": "EnvironmentSatisfaction",
+      "pr_auc_drop": 0.0410588690900366
+    },
+    {
+      "feature": "YearsInCurrentRole",
+      "pr_auc_drop": 0.037641207331477064
+    },
+    {
+      "feature": "YearsWithCurrManager",
+      "pr_auc_drop": 0.03694642446886444
+    },
+    {
+      "feature": "DistanceFromHome",
+      "pr_auc_drop": 0.03565577245090307
+    },
+    {
+      "feature": "NumCompaniesWorked",
+      "pr_auc_drop": 0.03253272330732545
+    },
+    {
+      "feature": "BusinessTravel",
+      "pr_auc_drop": 0.03135413563725076
+    },
+    {
+      "feature": "YearsSinceLastPromotion",
+      "pr_auc_drop": 0.028317531505757432
+    },
+    {
+      "feature": "JobInvolvement",
+      "pr_auc_drop": 0.02711214341348449
+    },
+    {
+      "feature": "JobLevel",
+      "pr_auc_drop": 0.026673620591418735
+    },
+    {
+      "feature": "WorkLifeBalance",
+      "pr_auc_drop": 0.016430978650733074
+    },
+    {
+      "feature": "RelationshipSatisfaction",
+      "pr_auc_drop": 0.016349648143116745
+    },
+    {
+      "feature": "StockOptionLevel",
+      "pr_auc_drop": 0.013574609014753613
+    },
+    {
+      "feature": "DailyRate",
+      "pr_auc_drop": 0.013213644386078461
+    },
+    {
+      "feature": "TrainingTimesLastYear",
+      "pr_auc_drop": 0.011837319252600042
+    },
+    {
+      "feature": "PerformanceRating",
+      "pr_auc_drop": 0.006486081838038671
+    },
+    {
+      "feature": "Department",
+      "pr_auc_drop": 0.006484442644003186
+    },
+    {
+      "feature": "EducationField",
+      "pr_auc_drop": 0.0030848920533037448
+    },
+    {
+      "feature": "MonthlyRate",
+      "pr_auc_drop": 0.0009902908777586373
+    },
+    {
+      "feature": "Education",
+      "pr_auc_drop": -0.001657131481892149
+    },
+    {
+      "feature": "PercentSalaryHike",
+      "pr_auc_drop": -0.0021164742156135176
+    },
+    {
+      "feature": "YearsAtCompany",
+      "pr_auc_drop": -0.0029117315148873392
+    },
+    {
+      "feature": "HourlyRate",
+      "pr_auc_drop": -0.006278038140376552
+    }
+  ],
+  "fairness_slices_test": [
+    {
+      "attribute": "Gender",
+      "group": "Female",
+      "n": 110,
+      "prevalence": 0.17272727272727273,
+      "selection_rate": 0.34545454545454546,
+      "tpr": 0.7894736842105263,
+      "fpr": 0.25274725274725274,
+      "precision": 0.39473684210526316
+    },
+    {
+      "attribute": "Gender",
+      "group": "Male",
+      "n": 184,
+      "prevalence": 0.15217391304347827,
+      "selection_rate": 0.30434782608695654,
+      "tpr": 0.7142857142857143,
+      "fpr": 0.23076923076923078,
+      "precision": 0.35714285714285715
+    },
+    {
+      "attribute": "MaritalStatus",
+      "group": "Divorced",
+      "n": 61,
+      "prevalence": 0.09836065573770492,
+      "selection_rate": 0.19672131147540983,
+      "tpr": 0.6666666666666666,
+      "fpr": 0.14545454545454545,
+      "precision": 0.3333333333333333
+    },
+    {
+      "attribute": "MaritalStatus",
+      "group": "Married",
+      "n": 125,
+      "prevalence": 0.136,
+      "selection_rate": 0.232,
+      "tpr": 0.5294117647058824,
+      "fpr": 0.18518518518518517,
+      "precision": 0.3103448275862069
+    },
+    {
+      "attribute": "MaritalStatus",
+      "group": "Single",
+      "n": 108,
+      "prevalence": 0.2222222222222222,
+      "selection_rate": 0.49074074074074076,
+      "tpr": 0.9166666666666666,
+      "fpr": 0.36904761904761907,
+      "precision": 0.41509433962264153
+    },
+    {
+      "attribute": "AgeBand",
+      "group": "<30",
+      "n": 61,
+      "prevalence": 0.2459016393442623,
+      "selection_rate": 0.5409836065573771,
+      "tpr": 1.0,
+      "fpr": 0.391304347826087,
+      "precision": 0.45454545454545453
+    },
+    {
+      "attribute": "AgeBand",
+      "group": "30-39",
+      "n": 131,
+      "prevalence": 0.15267175572519084,
+      "selection_rate": 0.31297709923664124,
+      "tpr": 0.75,
+      "fpr": 0.23423423423423423,
+      "precision": 0.36585365853658536
+    },
+    {
+      "attribute": "AgeBand",
+      "group": "40-49",
+      "n": 69,
+      "prevalence": 0.10144927536231885,
+      "selection_rate": 0.21739130434782608,
+      "tpr": 0.42857142857142855,
+      "fpr": 0.1935483870967742,
+      "precision": 0.2
+    },
+    {
+      "attribute": "AgeBand",
+      "group": "50+",
+      "n": 33,
+      "prevalence": 0.15151515151515152,
+      "selection_rate": 0.15151515151515152,
+      "tpr": 0.4,
+      "fpr": 0.10714285714285714,
+      "precision": 0.4
+    }
+  ],
+  "failure_analysis_test": {
+    "false_negatives": {
+      "n": 12,
+      "overtime_rate": 0.3333333333333333,
+      "mean_job_satisfaction": 3.1666666666666665,
+      "mean_monthly_income": 8318.333333333334,
+      "mean_years_at_company": 15.416666666666666
+    },
+    "false_positives": {
+      "n": 59,
+      "overtime_rate": 0.4745762711864407,
+      "mean_job_satisfaction": 2.694915254237288,
+      "mean_monthly_income": 4205.440677966101,
+      "mean_years_at_company": 5.3559322033898304
+    },
+    "true_positives": {
+      "n": 35,
+      "overtime_rate": 0.5714285714285714,
+      "mean_job_satisfaction": 2.4,
+      "mean_monthly_income": 3302.714285714286,
+      "mean_years_at_company": 3.3714285714285714
+    }
+  },
+  "leave_one_department_out": {
+    "Human Resources": {
+      "n_test": 63,
+      "prevalence": 0.19047619047619047,
+      "pr_auc": 0.7421343391157633
+    },
+    "Research & Development": {
+      "n_test": 961,
+      "prevalence": 0.1383975026014568,
+      "pr_auc": 0.37797223817377096
+    },
+    "Sales": {
+      "n_test": 446,
+      "prevalence": 0.2062780269058296,
+      "pr_auc": 0.6498977156796455
+    }
+  },
+  "single_row_latency_ms_local": 38.208445059999576
+}
