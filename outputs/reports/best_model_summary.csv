@@ -1,2 +1,0 @@
-Model,Accuracy,Precision,Recall,F1 Score,ROC AUC
-Gradient Boosting,0.7868,0.5958,0.4492,0.5122,0.7985
