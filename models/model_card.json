@@ -1,0 +1,15 @@
+{
+  "model": "logistic_regression",
+  "calibration": "sigmoid (Platt), 5-fold CV on train",
+  "threshold": 0.195,
+  "test_pr_auc": 0.6051892163995761,
+  "test_roc_auc": 0.7925747265052976,
+  "intended_use": "Prompt supportive retention conversations + skill development offers, human-reviewed",
+  "not_for": "Dismissal, demotion, pay, promotion or any automated employment decision",
+  "training_data": "IBM HR fictional benchmark, 882 train rows",
+  "excluded_attributes": [
+    "Gender",
+    "Age",
+    "MaritalStatus"
+  ]
+}
