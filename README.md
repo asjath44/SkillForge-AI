@@ -4,11 +4,20 @@
 
 SkillForge AI is an end-to-end Machine Learning and Generative AI project that predicts whether an employee is likely to change jobs based on demographic, educational, and professional information. The system combines predictive analytics with AI-generated HR recommendations using Google's Gemini API.
 
+## Try local prediction
+
+```bash
+pip install -r requirements.txt
+streamlit run part4/app.py
+```
+
+The local prediction path and optional Gemini recommendations are separate. Google has [shut down the configured Gemini 2.0 Flash model](https://ai.google.dev/gemini-api/docs/deprecations#gemini-2.0-models); use local prediction for the demo unless the optional integration has been updated and retested. The documented gradient-boosting run recorded 78.68% accuracy and 0.7985 ROC-AUC. This is an academic demo, not an employment decision tool.
+
 ---
 
 ## 📌 Project Overview
 
-This project helps HR teams identify employees who are likely to change jobs and provides intelligent HR recommendations.
+This academic project compares models on a job-change dataset and demonstrates predictions in Streamlit. Gemini-based recommendations are optional; see the model availability note above.
 
 The project consists of four parts:
 
